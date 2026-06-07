@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serene — TailwindCSS Framework UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          // ── BRAND DESIGN TOKENS ──────────────────────
+          colors: {
+            cream:      '#F7F3EE',
+            sage:       '#8FAF8A',
+            'sage-light': 'rgba(143,175,138,0.12)',
+            terracotta: '#C4785A',
+            'terra-light': 'rgba(196,120,90,0.12)',
+            dusty:      '#B8C9D4',
+            brand:      '#1E2028',
+            muted:      '#6B6F7A',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            body:    ['"DM Sans"', 'sans-serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '3rem',
+          },
+          boxShadow: {
+            'brand-sm': '0 2px 8px rgba(30,32,40,0.06)',
+            'brand-md': '0 8px 32px rgba(30,32,40,0.10)',
+            'brand-lg': '0 16px 56px rgba(30,32,40,0.14)',
+            'terra':    '0 8px 24px rgba(196,120,90,0.30)',
+            'sage':     '0 8px 24px rgba(143,175,138,0.30)',
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease both',
+            'spin-slow': 'spin 20s linear infinite',
+          },
+          keyframes: {
+            fadeUp: { '0%': { opacity: 0, transform: 'translateY(20px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .tag-pill {
+      @apply inline-flex items-center gap-1 px-3 py-1 rounded-full border;
+      font-size: 0.73rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+    }
+    .blob { border-radius: 40% 60% 55% 45% / 45% 50% 50% 55%; }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="bg-cream text-brand overflow-x-hidden">
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- NAV                                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<nav class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-[5vw] py-5
+            bg-cream/90 backdrop-blur-md border-b border-brand/10">
+  <span class="font-display italic text-2xl text-brand cursor-pointer">Serene</span>
+
+  <!-- Desktop links -->
+  <ul class="hidden md:flex gap-8 list-none">
+    <li><a href="#features" class="text-muted text-sm hover:text-brand transition-colors">Features</a></li>
+    <li><a href="#plans"    class="text-muted text-sm hover:text-brand transition-colors">Pricing</a></li>
+    <li><a href="#team"     class="text-muted text-sm hover:text-brand transition-colors">Team</a></li>
+    <li><a href="#contact"  class="text-muted text-sm hover:text-brand transition-colors">Contact</a></li>
+  </ul>
+
+  <div class="hidden md:flex items-center gap-3">
+    <button class="text-sm text-muted hover:text-brand transition-colors font-medium">Log in</button>
+    <button class="bg-brand text-cream px-5 py-2.5 rounded-full text-sm font-medium
+                   hover:bg-terracotta transition-all hover:-translate-y-0.5 hover:shadow-terra">
+      Free Trial
+    </button>
+  </div>
+
+  <!-- Mobile hamburger -->
+  <button id="mobileMenuBtn" class="md:hidden flex flex-col gap-1.5">
+    <span class="block w-6 h-0.5 bg-brand rounded"></span>
+    <span class="block w-6 h-0.5 bg-brand rounded"></span>
+    <span class="block w-6 h-0.5 bg-brand rounded"></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="hidden fixed inset-x-0 top-[69px] z-40 bg-cream border-b border-brand/10 p-6 flex flex-col gap-4 md:hidden">
+  <a href="#features" class="text-brand font-medium">Features</a>
+  <a href="#plans" class="text-brand font-medium">Pricing</a>
+  <a href="#team" class="text-brand font-medium">Team</a>
+  <button class="bg-brand text-cream py-3 rounded-full text-sm font-medium mt-2">Free Trial</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- HERO                                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="pt-28 pb-16 px-[5vw] grid md:grid-cols-2 gap-12 items-center min-h-screen">
+  <!-- Left -->
+  <div class="animate-fade-up">
+    <span class="tag-pill bg-sage-light border-sage/30 text-sage mb-6">
+      ✦ Mindfulness Reimagined
+    </span>
+    <h1 class="font-display text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight mb-6">
+      Wellness for<br/>
+      <em class="text-terracotta">Everyone,</em><br/>
+      Anywhere
+    </h1>
+    <p class="text-muted text-lg leading-relaxed max-w-md mb-8">
+      Guided meditation, breathwork, and mindfulness — crafted for busy modern lives.
+    </p>
+    <div class="flex flex-wrap gap-4 items-center">
+      <button class="bg-brand text-cream px-8 py-3.5 rounded-full text-base font-medium
+                     hover:bg-terracotta hover:-translate-y-1 hover:shadow-terra transition-all">
+        Try for Free
+      </button>
+      <a href="#features" class="text-brand font-medium text-base flex items-center gap-2 group">
+        Explore classes
+        <span class="transition-transform group-hover:translate-x-1">→</span>
+      </a>
+    </div>
+
+    <!-- Social proof -->
+    <div class="flex items-center gap-3 mt-10">
+      <div class="flex -space-x-3">
+        <div class="w-9 h-9 rounded-full bg-sage border-2 border-cream flex items-center justify-center text-sm">🧘</div>
+        <div class="w-9 h-9 rounded-full bg-terracotta border-2 border-cream flex items-center justify-center text-sm">🌿</div>
+        <div class="w-9 h-9 rounded-full bg-dusty border-2 border-cream flex items-center justify-center text-sm">☀️</div>
+      </div>
+      <p class="text-sm text-muted"><span class="font-semibold text-brand">12,000+</span> practitioners joined this month</p>
+    </div>
+  </div>
+
+  <!-- Right visual -->
+  <div class="relative flex justify-center">
+    <div class="blob bg-gradient-to-br from-dusty/50 to-sage/40 w-80 h-96 md:w-96 md:h-[500px]
+                flex items-center justify-center text-8xl">🌸</div>
+    <!-- Float card -->
+    <div class="absolute bottom-8 -left-4 bg-white rounded-2xl p-4 shadow-brand-md flex items-center gap-3">
+      <span class="text-2xl">🧘</span>
+      <div>
+        <p class="font-semibold text-sm">50,000 Members</p>
+        <p class="text-xs text-muted">Active community</p>
+      </div>
+    </div>
+    <!-- Rating badge -->
+    <div class="absolute top-6 -right-2 bg-terracotta text-white w-16 h-16 rounded-full
+                flex flex-col items-center justify-center text-xs font-semibold text-center leading-tight">
+      ★ 4.9<br/>Rated
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- STATS BAR                                          -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-brand/10
+            border-y border-brand/10 bg-white">
+  <div class="px-[5vw] py-10 text-center">
+    <p class="font-display text-4xl text-terracotta">200+</p>
+    <p class="text-sm text-muted mt-1">Expert Teachers</p>
+  </div>
+  <div class="px-[5vw] py-10 text-center">
+    <p class="font-display text-4xl text-terracotta">50K</p>
+    <p class="text-sm text-muted mt-1">Lives Transformed</p>
+  </div>
+  <div class="px-[5vw] py-10 text-center">
+    <p class="font-display text-4xl text-terracotta">98%</p>
+    <p class="text-sm text-muted mt-1">Report Better Sleep</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- FEATURES                                           -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="features" class="py-24 px-[5vw]">
+  <div class="text-center mb-14">
+    <span class="text-sage text-xs font-semibold tracking-widest uppercase mb-2 block">Why Serene</span>
+    <h2 class="font-display text-4xl md:text-5xl tracking-tight">The Serene<br/>Experience</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <!-- Feature 1 -->
+    <div class="bg-white rounded-4xl p-8 border border-brand/6 hover:-translate-y-2 hover:shadow-brand-lg transition-all group">
+      <div class="w-14 h-14 rounded-2xl bg-sage-light flex items-center justify-center text-2xl mb-6">🌿</div>
+      <h3 class="font-semibold text-lg mb-3">Global Teacher Network</h3>
+      <p class="text-muted text-sm leading-relaxed">Learn from 200+ certified mindfulness coaches across 40 countries. Diverse styles, one community.</p>
+    </div>
+    <!-- Feature 2 -->
+    <div class="bg-white rounded-4xl p-8 border border-brand/6 hover:-translate-y-2 hover:shadow-brand-lg transition-all group">
+      <div class="w-14 h-14 rounded-2xl bg-terra-light flex items-center justify-center text-2xl mb-6">🎯</div>
+      <h3 class="font-semibold text-lg mb-3">All Ages & Styles</h3>
+      <p class="text-muted text-sm leading-relaxed">From breathwork to yoga nidra — find a practice that fits your life, mood, and schedule.</p>
+    </div>
+    <!-- Feature 3 -->
+    <div class="bg-white rounded-4xl p-8 border border-brand/6 hover:-translate-y-2 hover:shadow-brand-lg transition-all group">
+      <div class="w-14 h-14 rounded-2xl bg-dusty/30 flex items-center justify-center text-2xl mb-6">📡</div>
+      <h3 class="font-semibold text-lg mb-3">Live & On-Demand</h3>
+      <p class="text-muted text-sm leading-relaxed">Join live sessions or replay thousands of classes — whenever it suits your schedule, on any device.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PLANS                                              -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="plans" class="px-[5vw] pb-24">
+  <div class="bg-brand rounded-5xl p-12 md:p-16 grid md:grid-cols-2 gap-10 items-center">
+    <!-- Left -->
+    <div>
+      <span class="text-xs font-semibold tracking-widest uppercase text-cream/40 mb-2 block">Simple Pricing</span>
+      <h2 class="font-display text-4xl text-cream leading-tight mb-4">
+        Meditate Together,<br/>Online
+      </h2>
+      <p class="text-cream/50 leading-relaxed">
+        Everything is better when shared — including mindfulness. Start a 14-day free trial. Cancel anytime.
+      </p>
+    </div>
+    <!-- Plan cards -->
+    <div class="flex flex-col sm:flex-row gap-4">
+      <div class="flex-1 rounded-3xl border border-cream/15 p-6 bg-cream/5 hover:bg-cream/10 transition-colors">
+        <p class="text-xs uppercase tracking-widest text-cream/40 font-medium">Monthly</p>
+        <p class="font-display text-5xl text-cream mt-2"><sup class="text-2xl align-top mt-2 inline-block">$</sup>29</p>
+        <p class="text-cream/40 text-xs mt-1 mb-5">Cancel anytime</p>
+        <a href="#" class="block text-center border border-cream/25 text-cream text-sm py-2.5 rounded-full hover:bg-terracotta hover:border-terracotta transition-all">
+          See More
+        </a>
+      </div>
+      <div class="flex-1 rounded-3xl bg-terracotta p-6 relative">
+        <p class="text-xs uppercase tracking-widest text-white/80 font-medium">Yearly · Save 25%</p>
+        <p class="font-display text-5xl text-white mt-2"><sup class="text-2xl align-top mt-2 inline-block">$</sup>250</p>
+        <p class="text-white/60 text-xs mt-1 mb-5">Best value</p>
+        <a href="#" class="block text-center bg-white/20 text-white text-sm py-2.5 rounded-full hover:bg-white/30 transition-all">
+          See More
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- TEAM                                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="team" class="py-24 px-[5vw] bg-white">
+  <div class="text-center mb-12">
+    <span class="text-sage text-xs font-semibold tracking-widest uppercase mb-2 block">Our People</span>
+    <h2 class="font-display text-4xl tracking-tight">Meet the Team</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <div class="rounded-4xl border border-brand/6 p-8 text-center hover:-translate-y-1 hover:shadow-brand-md transition-all">
+      <div class="w-20 h-20 rounded-full bg-terra-light flex items-center justify-center text-3xl mx-auto mb-4">🌸</div>
+      <h4 class="font-semibold">Aria Chen</h4>
+      <p class="text-muted text-sm mt-1">Founder & CEO</p>
+    </div>
+    <div class="rounded-4xl border border-brand/6 p-8 text-center hover:-translate-y-1 hover:shadow-brand-md transition-all">
+      <div class="w-20 h-20 rounded-full bg-sage-light flex items-center justify-center text-3xl mx-auto mb-4">🌿</div>
+      <h4 class="font-semibold">Marcus Webb</h4>
+      <p class="text-muted text-sm mt-1">Head of Content</p>
+    </div>
+    <div class="rounded-4xl border border-brand/6 p-8 text-center hover:-translate-y-1 hover:shadow-brand-md transition-all">
+      <div class="w-20 h-20 rounded-full bg-dusty/30 flex items-center justify-center text-3xl mx-auto mb-4">☀️</div>
+      <h4 class="font-semibold">Sana Patel</h4>
+      <p class="text-muted text-sm mt-1">Lead Instructor</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- CONTACT / CTA STRIP                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<section id="contact" class="py-20 px-[5vw] text-center">
+  <span class="text-sage text-xs font-semibold tracking-widest uppercase mb-2 block">Ready to Begin?</span>
+  <h2 class="font-display text-4xl md:text-5xl tracking-tight mb-4">Start your free trial today</h2>
+  <p class="text-muted max-w-xl mx-auto mb-8">No credit card required. Cancel anytime. Join 50,000 people already transforming their relationship with stress.</p>
+  <button class="bg-brand text-cream px-10 py-4 rounded-full text-base font-medium
+                 hover:bg-terracotta hover:-translate-y-1 hover:shadow-terra transition-all">
+    Get Started — It's Free
+  </button>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- FOOTER                                             -->
+<!-- ══════════════════════════════════════════════════ -->
+<footer class="bg-brand text-cream/50 px-[5vw] pt-14 pb-6">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+    <div class="col-span-2 md:col-span-1">
+      <span class="font-display italic text-xl text-cream block mb-3">Serene</span>
+      <p class="text-sm leading-relaxed max-w-xs">Mindfulness for the modern world — on any device, anytime.</p>
+    </div>
+    <div>
+      <h5 class="text-cream text-xs font-semibold tracking-wider uppercase mb-4">Product</h5>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-cream transition-colors">Features</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Pricing</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Teachers</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="text-cream text-xs font-semibold tracking-wider uppercase mb-4">Company</h5>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-cream transition-colors">About</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Careers</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Press</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="text-cream text-xs font-semibold tracking-wider uppercase mb-4">Legal</h5>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-cream transition-colors">Privacy</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Terms</a></li>
+        <li><a href="#" class="hover:text-cream transition-colors">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-cream/10 pt-5 text-center text-xs">
+    © 2025 Serene Wellness Inc. · Built with TailwindCSS
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const btn = document.getElementById('mobileMenuBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+  // Smooth scroll for nav links (close mobile menu too)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => menu.classList.add('hidden'));
+  });
+</script>
+</body>
+</html>

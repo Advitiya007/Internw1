@@ -1,0 +1,32 @@
+.weather-card {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .weather-icon {
+    font-size: 2rem;
+  }
+  
+  .weather-details {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  
+  .temp {
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+  
+  .info {
+    text-align: right;
+  }
